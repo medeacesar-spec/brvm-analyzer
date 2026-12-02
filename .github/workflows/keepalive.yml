@@ -14,7 +14,15 @@ on:
     # programmes sous charge, et la minute :00 est la plus congestionnee —
     # tout le monde y planifie ses crons. Doubler la frequence et se decaler
     # sur une minute creuse rend une serie de sauts beaucoup moins probable.
-    - cron: "17 */2 * * *"
+    #
+    # Mesure sur novembre 2026 (16/11 - 02/12) : sur douze declenchements
+    # programmes par jour, GitHub n'en a execute que DEUX A TROIS ; ecarts de
+    # 6 a 17 h, et 19 h sans aucun passage du 01/12 19 h au 02/12 14 h — l'app
+    # s'est endormie. Seule la quantite de tentatives compense des sauts aussi
+    # massifs : une toutes les 30 minutes, aux minutes creuses 7 et 37. Le
+    # depot est public, les minutes d'Actions ne coutent rien ; chaque session
+    # relit peu de donnees depuis les caches a empreinte (#269).
+    - cron: "7,37 * * * *"
   workflow_dispatch: {}
 
 concurrency:
