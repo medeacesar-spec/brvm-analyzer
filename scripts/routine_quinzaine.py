@@ -17,6 +17,8 @@ La routine fait quatre choses, dans cet ordre, et rend compte de chacune :
   5. RECALCULER l'instantane des scores, sans quoi la page Signaux continue
                 d'afficher l'etat d'avant
   6. FIGER      les mesures de risque du mois, pour qu'elles fassent serie
+  7. CONSTATER  les rapports de periode parus et pas encore releves, les
+                emetteurs en retard sur le delai legal, et une collecte muette
 
 Elle ne juge pas la qualite des chiffres — `coherence_interne.py` le fait — et
 ne corrige rien. Elle DIT : voila ce qui est paru, voila ce qui est entre en
@@ -163,6 +165,15 @@ def main() -> int:
         # la ligne du mois courant, deux passages ne creent pas deux series.
         _lancer("6. Mesures de risque du mois",
                 [python, "scripts/figer_risque_mensuel.py"], journal)
+
+    # 7. CONSTATER ---------------------------------------------------------
+    # Depuis que la lecture automatique est coupee, un rapport de periode
+    # paru attend un releve a la main — et rien ne disait lesquels. L'alerte
+    # du tableau de bord n'en montre qu'un par titre, le plus recent attendu :
+    # le 03/12/2026 elle masquait douze semestres publies en octobre. Lecture
+    # seule ; s'il y a a faire, `a_relever.md` devient un billet.
+    _lancer("7. Rapports de periode a relever, retards, collecte",
+            [python, "scripts/periodes_a_relever.py"], journal)
 
     cnx = get_connection()
     apres = _etat(cnx)
